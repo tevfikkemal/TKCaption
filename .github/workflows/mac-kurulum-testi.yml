@@ -26,6 +26,12 @@ jobs:
 
       - name: Kullanicinin satiriyla kur
         run: |
+          # raw.githubusercontent 5 dk onbellekli: yeni surum gorunene kadar bekle
+          IST=$(grep -m1 '"version"' update.json)
+          for i in $(seq 1 24); do
+            [ "$(curl -fsSL https://raw.githubusercontent.com/tevfikkemal/TKCaption/main/update.json | grep -m1 '"version"')" = "$IST" ] && break
+            sleep 20
+          done
           curl -fsSL https://raw.githubusercontent.com/tevfikkemal/TKCaption/main/tools/install-mac.sh | bash
           K="$HOME/Library/Application Support/Adobe/CEP/extensions/com.tklabs.tkcaption"
           grep -o 'ExtensionBundleVersion="[^"]*"' "$K/CSXS/manifest.xml"

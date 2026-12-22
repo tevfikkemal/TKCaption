@@ -70,8 +70,10 @@ function filterSegments(segments, cfg) {
 
     if (!norm) { drop(seg, 'bos'); continue; }
 
-    // 1. Kara liste - bilinen uydurma kaliplar
-    const hit = blacklist.find((b) => b && (norm === b || norm.includes(b)));
+    // 1. Kara liste - bilinen uydurma kaliplar. Segmentin TAMAMI kalip
+    //    olmali: icinde gecmesi yeterken "... Türkçe altyazı üretiyor"
+    //    gibi gercek cumleler siliniyordu.
+    const hit = blacklist.find((b) => norm === b);
     if (hit) { drop(seg, `kara-liste: "${hit}"`); continue; }
 
     // 2. Ic tekrar - "evet evet evet evet"

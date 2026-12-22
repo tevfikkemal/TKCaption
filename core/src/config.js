@@ -81,12 +81,12 @@ const DEFAULTS = {
     minCharsPerSecond: 1.0,   // bunun altinda = supheli uzun/bos segment
     maxCharsPerSecond: 35,    // bunun ustunde = supheli sikisik segment
     dropLeadingTrailingNoise: true,
-    blacklist: [              // Whisper'in TR'de sessizlikte urettigi bilinen cop
-      'altyazı m.k.', 'altyazı m.k', 'abone olmayı unutmayın',
-      'izlediğiniz için teşekkürler', 'altyazı için teşekkürler',
-      'bu videoyu beğendiyseniz', 'kanalıma abone olun',
-      'türkçe altyazı', 'altyazi', 'copyright', 'amara.org',
-      'yorumlarda buluşmak üzere', 'altyazı ve çeviri'
+    // Whisper'in TR'de sessizlikte urettigi altyazi kunyeleri. "Abone olmayı
+    // unutmayın", "izlediğiniz için teşekkürler" bilerek YOK: whisper bunlari
+    // da uydurabiliyor ama insanlar videoda gercekten soyluyor.
+    blacklist: [
+      'altyazı m.k.', 'altyazı için teşekkürler', 'türkçe altyazı', 'altyazi',
+      'copyright', 'amara.org', 'altyazı ve çeviri'
     ]
   },
 

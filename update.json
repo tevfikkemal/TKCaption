@@ -1,7 +1,7 @@
 {
-  "version": "0.12.0",
-  "updated": "2026-11-20T20:55:01.789Z",
-  "notes": "Ucretsiz surum: altyazi + Ingilizce ceviri; Pro ozellikleri ayri",
+  "version": "0.12.1",
+  "updated": "2026-12-22T22:19:12.174Z",
+  "notes": "Icinde 'altyazi', 'abone olmayi unutmayin' gecen gercek cumleler artik silinmiyor",
   "files": [
     {
       "path": "core/package.json",
@@ -16,12 +16,12 @@
     {
       "path": "core/src/config.js",
       "source": "core/src/config.js",
-      "sha": "90c3fe3f05d5aa5c313dd2e8740f7837bb327fed9d7274482a9ea115962137a3"
+      "sha": "4660c0d96be1469e6b6ad5e604e6ce7fdb3371b84824901413a2448a7d60f8bc"
     },
     {
       "path": "core/src/hallucination.js",
       "source": "core/src/hallucination.js",
-      "sha": "4e7f6ce703592fa972b8d3408818a0111cdfdd63d5fb832bdbe9f23cac51917d"
+      "sha": "c15746b40b2ee2e4c205b49353167e74386dedef9519757f7535e54a9d2c9e45"
     },
     {
       "path": "core/src/index.js",
@@ -86,7 +86,7 @@
     {
       "path": "CSXS/manifest.xml",
       "source": "panel/CSXS/manifest.xml",
-      "sha": "5093850005cd229186f927276de83d83874969d864eddf842ef754bf2109e0af"
+      "sha": "c6b93fccdb2961a39cef97db7d02a37b5279f96210c4bd5f40a637d45fb64757"
     },
     {
       "path": "index.html",
@@ -106,7 +106,7 @@
     {
       "path": "jsx/bridge.jsx",
       "source": "panel/jsx/bridge.jsx",
-      "sha": "ceef401056f5579be5ccb4d90d9b45cb9ac5b834c07a9c77393d9d2b6c2e0a65"
+      "sha": "2c4c04f7d6e18e49040cf5cf87b16a5851beded8f56022d4349fc53363f3b54d"
     },
     {
       "path": "LICENSE",

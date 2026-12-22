@@ -90,6 +90,7 @@ process.on('unhandledRejection', (e) => hatalar.push('yakalanmamis: ' + (e && e.
 
   if ($('runOut').querySelector('.err')) hatalar.push('panel hata yazdi: ' + $('runOut').querySelector('.err').textContent);
   if (!/-->/.test(srt)) hatalar.push('SRT uretilmedi');
+  if (/şüpheli segment atıldı/.test(gunluk)) hatalar.push('temiz konusmadan cumle atildi');
   if (!cagrilar.includes('trPlaceCaptions')) hatalar.push('altyazi sekansa gonderilmedi');
   if (!w.document.querySelectorAll('#subsList .sub').length) hatalar.push('altyazi listesi bos');
   if (kilitli !== 10) hatalar.push('kilitli sekme 10 olmaliydi: ' + kilitli);

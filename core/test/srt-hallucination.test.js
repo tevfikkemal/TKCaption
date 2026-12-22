@@ -54,10 +54,31 @@ const res = hal.filterSegments(segs, cfg);
 console.log('  ' + segs.length + ' segment -> ' + res.segments.length + ' kaldi, ' + res.removed.length + ' atildi');
 for (const r of res.removed) console.log('    ATILDI: "' + r.text + '"  [' + r.reason + ']');
 ok(!res.segments.some(s => /M\.K\./.test(s.text)), 'Altyazi M.K. temizlendi');
-ok(!res.segments.some(s => /Abone/.test(s.text)), 'Abone olmayi unutmayin temizlendi');
+ok(res.segments.some(s => /Abone/.test(s.text)), 'Abone olmayi unutmayin korundu (gercekten soyleniyor)');
 ok(!res.segments.some(s => /Evet evet/.test(s.text)), 'ic-tekrar temizlendi');
 ok(res.segments.filter(s => /Teşekkür/.test(s.text)).length <= 2, 'ardisik tekrar 2 ile sinirlandi');
 ok(res.segments.some(s => /ücretsiz/.test(s.text)), 'gercek icerik korundu');
+
+console.log('\n=== GERCEK KONUSMA SILINMIYOR ===');
+// OLCULEN (Mac testi, 0.12.0): "Bu eklenti Premiere için Türkçe altyazı
+// üretiyor." cumlesi, icinde "türkçe altyazı" gectigi icin atildi. Kisinin
+// soyledigi sozu silmek, fazladan bir uydurma satirdan cok daha kotu.
+for (const cumle of [
+  'Bu eklenti Premiere için Türkçe altyazı üretiyor.',
+  'Altyazı ve çeviri tamamen ücretsiz.',
+  'İzlediğiniz için teşekkürler, bir sonraki videoda görüşürüz.',
+  'Abone olmayı unutmayın.',
+  'İzlediğiniz için teşekkürler.',
+  'Bu videoyu beğendiyseniz yorum yazın.'
+]) {
+  const r = hal.filterSegments([{ text: ' ' + cumle, offsets: { from: 0, to: 2500 } }], cfg);
+  ok(r.segments.length === 1, 'korundu: ' + cumle);
+}
+// Kimsenin soylemedigi altyazi kunyeleri hala atiliyor
+for (const cop of ['Altyazı M.K.', 'Türkçe altyazı', 'Altyazı ve çeviri', 'Amara.org']) {
+  const r = hal.filterSegments([{ text: ' ' + cop, offsets: { from: 0, to: 1500 } }], cfg);
+  ok(r.segments.length === 0, 'atildi: ' + cop);
+}
 
 console.log('\n=== KELIME TEKRARI ===');
 const w = ['bir', 'bir', 'bir', 'şey', 'oldu'].map((t, i) => ({ text: t, start: i, end: i + 0.4 }));
