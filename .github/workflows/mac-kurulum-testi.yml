@@ -1,0 +1,51 @@
+# Mac kurulumunu GERCEK Mac'te dener.
+#
+# Kullanicinin Terminal'e yapistirdigi satirin aynisi calisir, sonra kurulan
+# panel sahte Premiere ile acilip altyazi uretilir (tools/panel-e2e.js).
+# Premiere'in kendisi burada yok; onu yalnizca Premiere'li bir Mac dener.
+
+name: mac-kurulum-testi
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mac-kurulum-testi.yml', 'tools/install-mac.sh', 'tools/panel-e2e.js']
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+        dil: [tr, en]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kullanicinin satiriyla kur
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/tevfikkemal/TKCaption/main/tools/install-mac.sh | bash
+          K="$HOME/Library/Application Support/Adobe/CEP/extensions/com.tklabs.tkcaption"
+          grep -o 'ExtensionBundleVersion="[^"]*"' "$K/CSXS/manifest.xml"
+          for v in 9 10 11 12 13 14; do test "$(defaults read com.adobe.CSXS.$v PlayerDebugMode)" = 1; done
+          test ! -d "$K/pro"
+
+      - name: Turkce ses uret
+        run: |
+          say -v '?' | grep tr_TR
+          SES=$(say -v '?' | grep tr_TR | head -1 | sed -E 's/ +tr_TR.*//')
+          say -v "$SES" -o ses.aiff "Merhaba, bugün sizlere yeni bir eklentiden bahsedeceğim. Bu eklenti Premiere için Türkçe altyazı üretiyor. Ses bilgisayarınızdan hiç çıkmıyor. Kurulumu çok kolay, sadece birkaç dakika sürüyor."
+          afconvert -f WAVE -d LEI16@48000 -c 1 ses.aiff ses.wav
+
+      - name: Paneli calistir
+        run: |
+          npm i --no-save --no-audit --no-fund jsdom
+          K="$HOME/Library/Application Support/Adobe/CEP/extensions/com.tklabs.tkcaption"
+          kod=0
+          node tools/panel-e2e.js "$K" ses.wav ${{ matrix.dil }} cikti > log.txt 2>&1 || kod=$?
+          cat log.txt
+          # Gunlukler giris yapmadan okunamiyor; ozet annotation olarak
+          echo "::notice title=${{ matrix.runner }} ${{ matrix.dil }}::$(tail -c 1800 log.txt | tr '\r\n' '  ')"
+          exit $kod
