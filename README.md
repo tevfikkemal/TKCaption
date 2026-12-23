@@ -31,7 +31,7 @@ Altyazıları düz bölmez, Türkçe'ye göre böler: `geldi | de`, `açıklamay
 
 **Düz metin** — Altyazıyı paragraflara ayrılmış düz metin olarak kopyalar ya da TXT kaydeder.
 
-## TK Caption Pro — yıllık 299 TL
+## TK Caption Pro — yıllık 399 TL
 
 Panelde kilitli görünür; Pro'ya geçince aynı panelde açılır.
 
