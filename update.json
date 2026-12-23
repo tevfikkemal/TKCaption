@@ -1,6 +1,6 @@
 {
-  "version": "0.13.0",
-  "updated": "2026-12-23T00:31:22.874Z",
+  "version": "0.13.1",
+  "updated": "2026-12-23T00:41:51.131Z",
   "notes": "",
   "files": [
     {
@@ -91,12 +91,12 @@
     {
       "path": "CSXS/manifest.xml",
       "source": "panel/CSXS/manifest.xml",
-      "sha": "7beda3f4f36977f8d093f049e15e5de86d0bf059b6324d556ec67a46734e2d32"
+      "sha": "570e16b8d0b18e3b9c5351af753aeca6061fc861e8626ab31b387b5be4edc6e8"
     },
     {
       "path": "index.html",
       "source": "panel/index.html",
-      "sha": "0fb62c57d2c84c57c6eb04dfb91b81db61dc708777bb98ff308239097449a5eb"
+      "sha": "df9c29eb9823f89949622d4c2ce41782f78323509488bf40d7cae17987551853"
     },
     {
       "path": "js/cep.js",
@@ -111,7 +111,7 @@
     {
       "path": "jsx/bridge.jsx",
       "source": "panel/jsx/bridge.jsx",
-      "sha": "67f85e4b1c1f8359767c9bdfb44eca8859da3b881265baad89dacc5d534e0627"
+      "sha": "4cdc93338e03b27acd9ed1faca453203c28640d1ff7e5b1c007f0a7b67a3d6ec"
     },
     {
       "path": "LICENSE",
