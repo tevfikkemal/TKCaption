@@ -1,7 +1,7 @@
 {
-  "version": "0.12.1",
-  "updated": "2026-12-22T22:19:12.174Z",
-  "notes": "Icinde 'altyazi', 'abone olmayi unutmayin' gecen gercek cumleler artik silinmiyor",
+  "version": "0.12.2",
+  "updated": "2026-12-23T00:09:34.479Z",
+  "notes": "",
   "files": [
     {
       "path": "core/package.json",
@@ -86,12 +86,12 @@
     {
       "path": "CSXS/manifest.xml",
       "source": "panel/CSXS/manifest.xml",
-      "sha": "c6b93fccdb2961a39cef97db7d02a37b5279f96210c4bd5f40a637d45fb64757"
+      "sha": "42eb1acacb292388f8d695bd40f957791b1ce4cfe40733d63fde9eeaa0be8c9c"
     },
     {
       "path": "index.html",
       "source": "panel/index.html",
-      "sha": "f46ab8cbfe9cfab45ceb23a3eab791dd498d56b2e74ee00aa2773a90ff49a788"
+      "sha": "cd616770efc8db54c0e1ac2ec31fb2da68acfe0eab903719dfe5007d438db234"
     },
     {
       "path": "js/cep.js",
@@ -106,7 +106,7 @@
     {
       "path": "jsx/bridge.jsx",
       "source": "panel/jsx/bridge.jsx",
-      "sha": "2c4c04f7d6e18e49040cf5cf87b16a5851beded8f56022d4349fc53363f3b54d"
+      "sha": "7f9671a645c25caed794ccb08cb97d08db2cf01e4d2da0725c99b8bf0bf1f803"
     },
     {
       "path": "LICENSE",
