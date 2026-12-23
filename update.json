@@ -1,6 +1,6 @@
 {
-  "version": "0.12.2",
-  "updated": "2026-12-23T00:09:34.479Z",
+  "version": "0.13.0",
+  "updated": "2026-12-23T00:31:22.874Z",
   "notes": "",
   "files": [
     {
@@ -29,9 +29,14 @@
       "sha": "de38bc7b417a60a716f646dd73dd776285e067a2a1bb33aa6cd8f93b8e1b8cb5"
     },
     {
+      "path": "core/src/lisans.js",
+      "source": "core/src/lisans.js",
+      "sha": "96fdecde0338d5273b65c6a4d2c44ad6efc16b7942fa43e244fca19731b0ce8a"
+    },
+    {
       "path": "core/src/models.js",
       "source": "core/src/models.js",
-      "sha": "3e571388fb6e37237a1b7cadda5b3ec9be34e480621e3cb1f3d33e1cac7f2167"
+      "sha": "42bd26b0e7701b06c7c63658cd34471c2c40c3dc86609c2961d8dae9f3953065"
     },
     {
       "path": "core/src/pipeline.js",
@@ -81,17 +86,17 @@
     {
       "path": "css/style.css",
       "source": "panel/css/style.css",
-      "sha": "4d36deb759b1207551586a16dfdf5d9d6bed5fa98406078456a71da3e525339f"
+      "sha": "33b0fbf59b80c6305e8514f8920b8b4b640419b5d69ef7ab374596d9aa9a3bf0"
     },
     {
       "path": "CSXS/manifest.xml",
       "source": "panel/CSXS/manifest.xml",
-      "sha": "42eb1acacb292388f8d695bd40f957791b1ce4cfe40733d63fde9eeaa0be8c9c"
+      "sha": "7beda3f4f36977f8d093f049e15e5de86d0bf059b6324d556ec67a46734e2d32"
     },
     {
       "path": "index.html",
       "source": "panel/index.html",
-      "sha": "cd616770efc8db54c0e1ac2ec31fb2da68acfe0eab903719dfe5007d438db234"
+      "sha": "0fb62c57d2c84c57c6eb04dfb91b81db61dc708777bb98ff308239097449a5eb"
     },
     {
       "path": "js/cep.js",
@@ -101,12 +106,12 @@
     {
       "path": "js/main.js",
       "source": "panel/js/main.js",
-      "sha": "5aa03f9f59d68651cb0dc1fd435975a1d095b9ce9b54597c8641fd714208972c"
+      "sha": "64e6687c010bf881ea2e78fbb2c59ef699ea3de486cd4326d77127ec7a1c843d"
     },
     {
       "path": "jsx/bridge.jsx",
       "source": "panel/jsx/bridge.jsx",
-      "sha": "7f9671a645c25caed794ccb08cb97d08db2cf01e4d2da0725c99b8bf0bf1f803"
+      "sha": "67f85e4b1c1f8359767c9bdfb44eca8859da3b881265baad89dacc5d534e0627"
     },
     {
       "path": "LICENSE",

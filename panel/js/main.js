@@ -97,19 +97,66 @@
   /* ---------------------------------------------------------------- */
 
   /*
-   * Pro kodu ucretsiz pakette YOK. Eklenti klasorunde pro/pro.js varsa
-   * (Pro kurulumu) okunup bu kapsamda calistirilir; yoksa Pro sekmeleri
-   * kilitli gorunur ve tiklaninca tanitim sayfasi acilir.
+   * Pro kodu ucretsiz pakette YOK. Lisans anahtari girilince veri klasorune
+   * iner (core/src/lisans.js) ve bu kapsamda calistirilir; lisans yoksa Pro
+   * sekmeleri kilitli gorunur ve tiklaninca tanitim sayfasi acilir.
    */
   var PRO = { acik: false };
 
+  function lisansModul() {
+    var c = resolveCore();
+    if (!c) return null;
+    try { return nodeReq(npath.join(c, 'src', 'lisans.js')); } catch (e) { console.error('lisans.js', e); return null; }
+  }
+
   function proKlasoru() {
+    var L = lisansModul();
+    if (!L || !L.durum().etkin) return null;
+    try { L.yerlestir(); } catch (e) { console.error('Pro paketi yerlestirilemedi', e); }
     var ext = CEP.extensionPath();
-    if (!ext || !nfs) return null;
-    var real = ext;
-    try { real = nfs.realpathSync(ext); } catch (e) {}
-    var p = npath.join(real, 'pro');
-    try { return nfs.existsSync(npath.join(p, 'pro.js')) ? p : null; } catch (e) { return null; }
+    try { ext = nfs.realpathSync(ext); } catch (e) {}
+    // Gelistirme: kur.ps1 ile eklenti klasorune konmus Pro, inenden once gelir
+    var adaylar = [npath.join(ext, 'pro'), L.paketKlasoru()];
+    for (var i = 0; i < adaylar.length; i++) {
+      try { if (nfs.existsSync(npath.join(adaylar[i], 'pro.js'))) return adaylar[i]; } catch (e) {}
+    }
+    return null;
+  }
+
+  /** Lisansin panelde gorunen hali + dugmeler. Pro acilip kapaninca panel yeniden yuklenir. */
+  function lisansBagla() {
+    var L = lisansModul();
+    var btn = $('btnLisans'), kutu = $('lisAnahtar'), kaldir = $('btnLisansKaldir');
+    if (!L) { btn.disabled = true; return; }
+
+    var d = L.durum();
+    var sebep = d.sebep || (d.etkin && !PRO.acik && !PRO.hata ? 'Pro dosyaları eksik. Etkinleştir’e basın, yeniden iner.' : '');
+    if (sebep) { setText('lisMesaj', sebep); $('lisMesaj').className = 'hint warn'; kutu.value = d.anahtar; }
+    $('lisKart').hidden = !d.etkin;
+    if (d.etkin) {
+      setText('lisDurum', 'TKC-…-' + d.anahtar.slice(-4) + ' · ' + new Date(d.bitis).toLocaleDateString('tr-TR') +
+        (d.kalanGun <= 30 ? ' (' + d.kalanGun + ' gün kaldı)' : ' gününe kadar'));
+    }
+
+    btn.addEventListener('click', function () {
+      if (!kutu.value.trim()) { kutu.focus(); return; }
+      btn.disabled = true;
+      setText('lisMesaj', 'Anahtar kontrol ediliyor…'); $('lisMesaj').className = 'hint';
+      L.etkinlestir(kutu.value, function (o) { setText('lisMesaj', 'Pro iniyor… %' + Math.round(o * 100)); })
+        .then(function () { setText('lisMesaj', 'Pro açılıyor…'); reloadPanel(); })
+        .catch(function (e) { btn.disabled = false; setText('lisMesaj', e.message); $('lisMesaj').className = 'hint err'; });
+    });
+    kutu.addEventListener('keydown', function (e) { if (e.key === 'Enter') btn.click(); });
+
+    // Ilk basis sorar, ikincisi kaldirir
+    kaldir.addEventListener('click', function () {
+      if (!kaldir.dataset.sor) { kaldir.dataset.sor = '1'; kaldir.textContent = 'Kaldırılsın mı?'; return; }
+      kaldir.disabled = true;
+      L.kaldir().then(reloadPanel, function (e) { kaldir.disabled = false; kaldir.textContent = 'Kaldırılamadı, tekrar dene'; console.error(e); });
+    });
+
+    // Gunde bir: yenileme, iptal, yeni Pro surumu. Kurgunun ortasinda panel yenilenmez, sonraki acilista gorunur
+    L.tazele().catch(function (e) { console.error('lisans tazelenemedi', e); });
   }
 
   function proYukle() {
@@ -1780,6 +1827,7 @@
     $('btnRun').addEventListener('click', generate);
     yeniAraclariBagla();
     proYukle();
+    lisansBagla();
     if ($('btnProAl')) $('btnProAl').addEventListener('click', function () {
       var u = 'https://labs.tkcreative.io/tk-caption';
       // CEP'te window.open panelin icinde acar; varsayilan tarayiciya gonder

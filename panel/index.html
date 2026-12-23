@@ -184,7 +184,7 @@
         </div>
         <p class="pdesc">TK Caption Pro'da. Altyazı ve çeviri ücretsiz ve hep öyle kalacak; Pro, kurguyu hızlandıran araçları bir arada sunuyor.</p>
         <div class="card">
-          <div class="clbl">TK Caption Pro</div>
+          <div class="clbl" lang="en">TK Caption Pro</div>
           <ul class="prolist">
             <li><b>Yazı Stüdyosu</b> — 21 görünüm, 25 animasyon, şeffaf katman</li>
             <li><b>Hazır Şablonlar</b> — 74 animasyonlu alt bant, sayı, karşılaştırma</li>
@@ -196,7 +196,14 @@
         </div>
         <div class="profiyat"><b>199 TL</b><span>/ yıl</span></div>
         <button id="btnProAl" class="cta" type="button"><span>Pro'ya geç</span></button>
-        <p class="hint center">labs.tkcreative.io</p>
+        <div class="card">
+          <div class="clbl">Lisans anahtarım var</div>
+          <div class="frow">
+            <input id="lisAnahtar" class="ta lisans" type="text" placeholder="TKC-XXXX-XXXX-XXXX-XXXX" spellcheck="false" autocomplete="off" aria-label="Lisans anahtarı">
+            <button id="btnLisans" class="btn small primary" type="button">Etkinleştir</button>
+          </div>
+          <p id="lisMesaj" class="hint">Anahtar satın alınca e-postayla gelir. 2 bilgisayarda çalışır.</p>
+        </div>
       </section>
 
       <!-- ============ AYARLAR ============ -->
@@ -247,6 +254,12 @@
             <button id="btnFfmpeg" class="btn small" type="button" style="margin-left:auto">İndir</button>
           </div>
           <p class="hint">Video dosyalarından ses okumak için (müzik vuruşları, ses analizi). Yalnızca ses okuyan küçük bir derleme, birkaç MB; bir kez iner.</p>
+        </div>
+
+        <div id="lisKart" class="card" hidden>
+          <div class="clbl">Pro lisansı</div>
+          <p id="lisDurum" class="hint">—</p>
+          <button id="btnLisansKaldir" class="btn small" type="button">Bu bilgisayardan kaldır</button>
         </div>
 
         <div class="card">

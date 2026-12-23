@@ -385,6 +385,6 @@ module.exports = {
   ensureFfmpeg, findFfmpeg, FFMPEG_TAG,
   MODELS, BINARIES, VAD_MODEL,
   ensureModel, ensureVadModel, ensureBinary,
-  modelPath, modelExists, modelsDir, binDir,
+  modelPath, modelExists, modelsDir, binDir, dataRoot,
   recommendVariant, detectNvidia, download, findExe, mb
 };
